@@ -28,3 +28,14 @@ print(df.columns.tolist())
 
 print("\nDuplicate rows:")
 print(df.duplicated().sum())
+
+# Data Quality Observations
+# - 30 missing application dates
+# - 128 missing regions
+# - 91 missing credit scores
+# - 40 duplicate rows
+# - Loan amount and profit are stored as text
+# - Industry names contain spelling errors
+# - 3 rows have an unrealistic employee count of 9999
+# - 521 loans have negative profits
+# - Application dates contain inconsistent formats and invalid entries
