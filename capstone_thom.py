@@ -131,3 +131,129 @@ print(df["industry"].value_counts())
 
 print("\nRegions:")
 print(df["region"].value_counts())
+
+
+from pathlib import Path
+
+Path("charts").mkdir(exist_ok=True)
+sns.set_theme(style="whitegrid")
+
+# 5. BUSINESS QUESTION 1
+# Credit scores and default rates
+
+credit_data = df.dropna(subset=["credit_score"]).copy()
+
+credit_data["credit_group"] = pd.cut(
+    credit_data["credit_score"],
+    bins=[0, 600, 650, 700, 750, 851],
+    labels=["Below 600", "600-649", "650-699", "700-749", "750+"],
+    right=False
+)
+
+credit_summary = credit_data.groupby("credit_group", observed=True).agg(
+    loan_count=("loan_id", "size"),
+    default_rate=("is_default", "mean")
+)
+
+credit_summary["default_rate"] *= 100
+
+print("\nBusiness Question 1:")
+print(credit_summary.round(2))
+
+plt.figure(figsize=(9, 5))
+plt.bar(
+    credit_summary.index,
+    credit_summary["default_rate"],
+    color="steelblue"
+)
+plt.title("Loan Default Rate by Credit Score")
+plt.xlabel("Credit Score Range")
+plt.ylabel("Default Rate (%)")
+plt.tight_layout()
+plt.savefig("charts/q1_credit_scores.png", dpi=150, bbox_inches="tight")
+plt.close()
+
+# Finding: Add your interpretation here.
+
+
+# 6. BUSINESS QUESTION 2
+# Monthly financial performance
+
+monthly_profit = df.groupby("month")["profit"].sum()
+
+print("\nBusiness Question 2:")
+print(monthly_profit.round(2))
+print("Highest profit month:", monthly_profit.idxmax())
+print("Lowest profit month:", monthly_profit.idxmin())
+
+plt.figure(figsize=(10, 5))
+plt.plot(
+    monthly_profit.index,
+    monthly_profit.values,
+    marker="o",
+    color="seagreen",
+    linewidth=2
+)
+plt.axhline(0, color="gray", linestyle="--")
+plt.title("Total Recorded Profit by Application Month")
+plt.xlabel("Application Month")
+plt.ylabel("Total Profit ($)")
+plt.xticks(
+    range(1, 13),
+    ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+     "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+)
+plt.tight_layout()
+plt.savefig("charts/q2_monthly_profit.png", dpi=150, bbox_inches="tight")
+plt.close()
+
+# Finding: Add your interpretation here.
+
+
+# 7. BUSINESS QUESTION 3
+# Loan amounts and profitability
+
+df["loan_size"] = pd.cut(
+    df["loan_amount"],
+    bins=[0, 50000, 100000, 250000, float("inf")],
+    labels=["Under $50k", "$50k-100k", "$100k-250k", "$250k+"],
+    right=False
+)
+
+loan_summary = df.groupby("loan_size", observed=True).agg(
+    loan_count=("loan_id", "size"),
+    total_loan_amount=("loan_amount", "sum"),
+    total_profit=("profit", "sum")
+)
+
+loan_summary["profit_rate"] = (
+    loan_summary["total_profit"] /
+    loan_summary["total_loan_amount"]
+) * 100
+
+print("\nBusiness Question 3:")
+print(loan_summary.round(2).to_string())
+
+plt.figure(figsize=(9, 5))
+plt.bar(
+    loan_summary.index,
+    loan_summary["profit_rate"],
+    color="darkcyan"
+)
+plt.axhline(0, color="gray", linestyle="--")
+plt.title("Profitability by Loan Size")
+plt.xlabel("Loan Amount")
+plt.ylabel("Profit as Percentage of Loan Amount (%)")
+plt.tight_layout()
+plt.savefig("charts/q3_loan_profitability.png", dpi=150, bbox_inches="tight")
+plt.close()
+
+# Finding: Add your interpretation here.
+
+
+# 8. SAVE CLEAN DATA
+
+df.to_csv("data/clean_data.csv", index=False)
+
+print("\nCapstone complete.")
+print("Cleaned data and all three charts saved successfully.")
