@@ -1,7 +1,17 @@
+
 """
 ISM2411 Capstone - Small-Business Loan Portfolio Analysis
 Author: Jackson Thom
 Date: December 6, 2026
+
+Business Questions:
+1. How do credit scores affect loan default rates?
+2. How does total profit vary by loan application month?
+3. How does loan size affect profitability?
+
+AI Disclosure: ChatGPT was used to assist with Python code,
+data cleaning, visualizations, interpreting results,
+and drafting the written report.
 """
 
 import pandas as pd
