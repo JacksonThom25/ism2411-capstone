@@ -173,7 +173,10 @@ plt.tight_layout()
 plt.savefig("charts/q1_credit_scores.png", dpi=150, bbox_inches="tight")
 plt.close()
 
-# Finding: Add your interpretation here.
+#Finding: Loans with credit scores below 600 had a default rate
+# of 27.34%, compared to only 3.30% for scores of 750 or higher.
+# The bank should consider stricter lending requirements for
+# borrowers with lower credit scores to reduce potential losses.
 
 
 # 6. BUSINESS QUESTION 2
@@ -207,7 +210,10 @@ plt.tight_layout()
 plt.savefig("charts/q2_monthly_profit.png", dpi=150, bbox_inches="tight")
 plt.close()
 
-# Finding: Add your interpretation here.
+# Finding: Loans from September generated the highest total profit
+# at $666,337.48, while loans from April produced a loss of
+# $1,247,562.89. The bank should investigate differences in lending
+# decisions and borrower characteristics between these months.
 
 
 # 7. BUSINESS QUESTION 3
@@ -248,7 +254,10 @@ plt.tight_layout()
 plt.savefig("charts/q3_loan_profitability.png", dpi=150, bbox_inches="tight")
 plt.close()
 
-# Finding: Add your interpretation here.
+# Finding: Loans of $250,000 or more had a positive profit rate
+# of 0.57%, while loans under $50,000 had a negative rate of 0.95%.
+# The bank should review its smaller loan pricing and lending
+# requirements to improve profitability.
 
 
 # 8. SAVE CLEAN DATA
