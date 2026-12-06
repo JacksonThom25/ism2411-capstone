@@ -1,8 +1,6 @@
 # ISM2411 Capstone - Small-Business Loan Portfolio Analysis
 
-## Presentation Video
-
-[![Watch the capstone presentation](https://img.youtube.com/vi/lXzQ7MUyFPs/hqdefault.jpg)](https://youtu.be/lXzQ7MUyFPs)
+[![Capstone video](https://img.youtube.com/vi/lXzQ7MUyFPs/0.jpg)](https://www.youtube.com/watch?v=lXzQ7MUyFPs)
 
 Jackson Thom
 
@@ -17,3 +15,4 @@ Run the program:
 ```bash
 python3 capstone_thom.py
 ```
+
